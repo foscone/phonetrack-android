@@ -41,6 +41,6 @@ google-services.json
 *.sqlite3
 NEXTCLOUD_PHONETRACK*
 single-sign-on.xml
-*_preferences.xml
+net.eneiluj.*_preferences.xml
 *.tar
 *.log
