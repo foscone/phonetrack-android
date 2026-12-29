@@ -55,6 +55,8 @@ dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
     // implementation project(':cert4android')
     implementation 'com.github.bitfireat:cert4android:7814052'
+    // used by cert4android, which brings 2.5.2: its native libraries don't support 16 KB memory pages
+    implementation 'org.conscrypt:conscrypt-android:2.5.3'
 
     implementation 'com.github.clans:fab:1.6.4'
     implementation "androidx.appcompat:appcompat:1.7.0"

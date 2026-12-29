@@ -15,6 +15,7 @@ public class PhoneTrack extends Application {
         setAppTheme(getAppTheme(getApplicationContext()));
         super.onCreate();
         SystemLogger.getDb(getApplicationContext());
+        registerActivityLifecycleCallbacks(new SystemBarsInsetsHandler());
     }
 
     public static void setAppTheme(Boolean darkTheme) {

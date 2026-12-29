@@ -152,7 +152,7 @@
             android:title="@string/settings_wifi_dedup_distance_title"
             android:dialogTitle="@string/settings_wifi_dedup_distance_title"
             android:defaultValue="100"
-            android:summary="100 m"
+            android:summary="100"
             android:singleLine="true"
             android:selectAllOnFocus="true"
             android:dependency="@string/pref_key_wifi_dedup"

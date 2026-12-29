@@ -329,6 +329,24 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
 
         setProvidersSummary(providersPref, providersValue);
 
+        // show the current WiFi distance threshold, only accept positive integers
+        final EditTextPreference wifiDistancePref = (EditTextPreference) findPreference(getString(R.string.pref_key_wifi_dedup_distance));
+        wifiDistancePref.setSummary(wifiDistancePref.getText());
+        wifiDistancePref.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+            @Override
+            public boolean onPreferenceChange(Preference preference, Object newValue) {
+                try {
+                    if (Integer.parseInt((String) newValue) <= 0) {
+                        return false;
+                    }
+                } catch (NumberFormatException e) {
+                    return false;
+                }
+                preference.setSummary((String) newValue);
+                return true;
+            }
+        });
+
         findPreference(getString(R.string.pref_key_color)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override
             public boolean onPreferenceClick(Preference preference) {

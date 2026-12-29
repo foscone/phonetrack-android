@@ -219,10 +219,13 @@
   <string name="settings_group_sync_title">Invia punti per gruppo di almeno</string>
   <string name="settings_group_sync_long">Attendi fino a quando non ci saranno almeno N punti per inviarli al server. Questo ti farà utilizzare meno dati di rete, ma i punti non saranno inviati sempre in tempo reale.</string>
   <string name="settings_saving_category">Risparmio batteria/dati</string>
-  <string name="settings_power_saving_awareness_title">Rispetta lo stato della modalità di risparmio energetico</string>
-  <string name="settings_power_saving_awareness_subtitle">Blocca il registro degli eventi quando la modalità risparmio energetico è attiva</string>
-  <string name="settings_offline_mode_awareness_title">Rispetta stato modalità non in linea</string>
-  <string name="settings_offline_mode_awareness_subtitle">Blocca il registro degli eventi quando la modalità risparmio energetico è attiva</string>
+  <string name="settings_power_saving_awareness_title">Rispetta il risparmio energetico</string>
+  <string name="settings_power_saving_awareness_subtitle">Sospende i logjob attivi quando il risparmio energetico del telefono è attivo</string>
+  <string name="settings_offline_mode_awareness_title">Rispetta la modalità aereo</string>
+  <string name="settings_offline_mode_awareness_subtitle">Sospende i logjob attivi quando il telefono è in modalità aereo</string>
+  <string name="settings_wifi_dedup_title">Un solo punto per WiFi</string>
+  <string name="settings_wifi_dedup_subtitle">Quando il telefono è connesso a una rete WiFi, salva un nuovo punto solo se ti sei allontanato oltre la distanza minima dall\'ultimo punto registrato sullo stesso access point</string>
+  <string name="settings_wifi_dedup_distance_title">Distanza minima sotto lo stesso WiFi (metri)</string>
   <string name="tracking_started">Registrazione avviata</string>
   <string name="tracking_stopped">Registrazione interrotta</string>
   <string name="gps_disabled_warning">Attenzione: Gps disabilitato</string>
