@@ -17,6 +17,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -24,6 +25,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
+import android.text.style.StyleSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.Spanned;
+import android.text.SpannableString;
 
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultCallback;
@@ -606,6 +611,8 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
             swipeRefreshLayout.setEnabled(false);
         }
 
+        setupFabLabels();
+
         fabMenu.setOnMenuToggleListener(new com.github.clans.fab.FloatingActionMenu.OnMenuToggleListener() {
             @Override
             public void onMenuToggle(boolean opened) {
@@ -716,6 +723,42 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
         fabCreateSession.setColorPressed(ThemeUtils.primaryColor(this));
         fabCreatePhoneTrack.setColorPressed(ThemeUtils.primaryColor(this));
         fabCreateMaps.setColorPressed(ThemeUtils.primaryColor(this));
+    }
+
+    /**
+     * Add a line of explanation below the label of each entry of the "+" menu
+     */
+    private void setupFabLabels() {
+        setFabDescription(fabCreateSession, R.string.fab_create_session, R.string.fab_create_session_desc);
+        setFabDescription(fabCreatePhoneTrack, R.string.fab_create_phonetrack, R.string.fab_create_phonetrack_desc);
+        setFabDescription(fabCreateMaps, R.string.fab_create_maps, R.string.fab_create_maps_desc);
+        setFabDescription(fabCreateCustom, R.string.fab_create_custom, R.string.fab_create_custom_desc);
+
+        // the library clips its labels to an oval, which cuts their corners and would cut the text too
+        for (int i = 0; i < fabMenu.getChildCount(); i++) {
+            Object label = fabMenu.getChildAt(i).getTag(com.github.clans.fab.R.id.fab_label);
+            if (label instanceof TextView) {
+                ((TextView) label).setClipToOutline(false);
+                ((TextView) label).setOutlineProvider(null);
+            }
+        }
+    }
+
+    private void setFabDescription(com.github.clans.fab.FloatingActionButton fab, int titleId, int descriptionId) {
+        // the library has no public access to the label view, it keeps it as a tag of the button
+        Object label = fab.getTag(com.github.clans.fab.R.id.fab_label);
+        if (!(label instanceof TextView)) {
+            return;
+        }
+        String title = getString(titleId);
+        SpannableString text = new SpannableString(title + "\n" + getString(descriptionId));
+        text.setSpan(new StyleSpan(Typeface.BOLD), 0, title.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new RelativeSizeSpan(0.9f), title.length(), text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        TextView labelView = (TextView) label;
+        labelView.setSingleLine(false);
+        labelView.setEllipsize(null);
+        labelView.setText(text);
     }
 
     private void setupNavigationList(final String selectedItem) {

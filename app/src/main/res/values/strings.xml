@@ -63,9 +63,13 @@
     <string name="menu_share">Share</string>
     <string name="session_not_found">Session not found</string>
     <string name="fab_create_session">Create a session</string>
+    <string name="fab_create_session_desc">Container on the server that collects the points. Create it only once, it doesn\'t start tracking</string>
     <string name="fab_create_phonetrack">New PhoneTrack log job</string>
+    <string name="fab_create_phonetrack_desc">Recommended to track this phone all the time. Sends its position to a PhoneTrack session</string>
     <string name="fab_create_custom">New Custom log job</string>
+    <string name="fab_create_custom_desc">Sends the position to another server, at a web address you provide</string>
     <string name="fab_create_maps">New Nextcloud Maps log job</string>
+    <string name="fab_create_maps_desc">Sends the position to the Nextcloud Maps app, no session needed</string>
     <string name="setting_json_title">Send JSON payload instead of key/value pairs (OpenHab compatible)</string>
     <string name="setting_json_summary">Send JSON payload</string>
     <string name="setting_password">HTTP password</string>
