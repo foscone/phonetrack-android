@@ -9,3 +9,38 @@
 /projectFilesBackup/
 /app/.idea
 /crowdin*
+
+# Build outputs
+build/
+*.apk
+*.aab
+*.ap_
+*.hprof
+
+# Local configuration and secrets
+local.properties
+.claude/
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+secrets.properties
+google-services.json
+
+# App data and backups (locations, accounts, tokens)
+/phonetrack-backup*/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+NEXTCLOUD_PHONETRACK*
+single-sign-on.xml
+*_preferences.xml
+*.tar
+*.log
