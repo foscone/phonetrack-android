@@ -1,4 +1,9 @@
 # PhoneTrack for Android
+
+> **This is an unofficial fork** of [PhoneTrack for Android](https://gitlab.com/eneiluj/phonetrack-android) by Julien Veyssier (eneiluj).
+> All credit for the app goes to its author and contributors.
+> See [what changed in this fork](#changes-in-this-fork).
+
 An android app to log locations to [PhoneTrack Nextcloud app](https://gitlab.com/eneiluj/phonetrack-oc) or any custom server.
 
 [![Crowdin](https://d322cqt584bo4o.cloudfront.net/phonetrack/localized.svg)](https://crowdin.com/project/phonetrack)
@@ -26,6 +31,24 @@ or to any server which can receive HTTP GET or POST requests with a `custom log 
 
 This app is pretty simple so it has a low inpact on battery life. There has been a few comparisons with other loggers in [#8](https://gitlab.com/eneiluj/phonetrack-android/issues/8#note_130524605) and in [#175 of Nextcloud PhoneTrack](https://gitlab.com/eneiluj/phonetrack-oc/issues/175#note_130338568).
 
+## Changes in this fork
+
+Based on upstream `master` at commit [`8845e7c8`](https://gitlab.com/eneiluj/phonetrack-android/-/commit/8845e7c8) (February 2025).
+
+### Added
+* "One point per WiFi" option (off by default): while the phone stays connected to the same access point, a new point is only saved if you moved further than a configurable distance (100 m by default)
+
+### Fixed
+* Tracking service on Android 15+: it now runs as a `location` foreground service instead of `dataSync`, which Android 15 limits to 6 hours per day. It also stops cleanly if the location permission is missing
+* Toolbars and page content no longer end up under the system bars on Android 15+
+* Conscrypt updated to 2.5.3, for devices with 16 KB memory pages
+* Italian texts of the battery saver and airplane mode options
+
+### Security
+* Unencrypted HTTP is disabled: **servers must be reachable over HTTPS**, including custom log job destinations
+* App data is excluded from Android backups, because it contains locations and credentials
+* Only the system can deliver SMS commands to the app, other apps can't forge them
+
 ## Features
 * Create multiple log jobs to run in the background to log positions to different places
 * Send locations to PhoneTrack Nextcloud app
@@ -44,7 +67,7 @@ This app is pretty simple so it has a low inpact on battery life. There has been
 
 
 ## :link: Requirements
-* Android >= 4.3
+* Android >= 8.0
 
 If you want to log to Nextcloud PhoneTrack :
 
@@ -57,6 +80,11 @@ If you want to log to Nextcloud PhoneTrack :
 
 ## Install
 
+There are no prebuilt packages of this fork, [build it](#build) from source.
+
+The links below provide the **original app**, without the changes of this fork.
+The original app has the same application ID but a different signature, so uninstall it before installing the `normal` variant of this fork. This deletes its local data. The `dev` variant can be installed alongside it.
+
 * APK Direct download : [builds in Gitlab CI artifacts](https://gitlab.com/eneiluj/phonetrack-android/pipelines)
 * [![PhoneTrack App on fdroid.org](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/57bb389a0c40f5cb81dc1ae21a314adb/fd.png)](https://f-droid.org/packages/net.eneiluj.nextcloud.phonetrack/)
 
@@ -65,14 +93,16 @@ If you want to log to Nextcloud PhoneTrack :
 If you want to build this app yourself, clone this repository :
 
 ``` bash
-git clone --recurse-submodules https://gitlab.com/eneiluj/phonetrack-android
+git clone https://github.com/foscone/phonetrack-android
 ```
 
-or download [master branch latest archive](https://gitlab.com/eneiluj/phonetrack-android/-/archive/master/phonetrack-android-master.zip).
+or download [master branch latest archive](https://github.com/foscone/phonetrack-android/archive/refs/heads/master.zip).
 
 Then open/import the project in Android studio and build it.
 
 ## Donate
+
+Donations go to the author of the original project.
 
 * [Donate with Liberapay : ![Donate with Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/eneiluj/donate)
 * [Donate with Paypal : <img src="https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/3ef4665a2c25662265681d6304f71b43/paypal-donate-button.png" width="80"/>](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=66PALMY8SF5JE)
