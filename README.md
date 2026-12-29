@@ -2,6 +2,7 @@
 
 > **This is an unofficial fork** of [PhoneTrack for Android](https://gitlab.com/eneiluj/phonetrack-android) by Julien Veyssier (eneiluj).
 > All credit for the app goes to its author and contributors.
+> The changes in this fork are by [Fosco Ventura](https://github.com/foscone) and Claude (Anthropic's AI assistant).
 > See [what changed in this fork](#changes-in-this-fork).
 
 An android app to log locations to [PhoneTrack Nextcloud app](https://gitlab.com/eneiluj/phonetrack-oc) or any custom server.
