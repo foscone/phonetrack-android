@@ -23,6 +23,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.pm.ServiceInfo;
 import android.hardware.Sensor;
 import android.hardware.SensorManager;
 import android.hardware.TriggerEvent;
@@ -34,6 +35,8 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
+import android.net.wifi.WifiInfo;
+import android.net.wifi.WifiManager;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -49,6 +52,7 @@ import androidx.preference.PreferenceManager;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
+import androidx.core.app.ServiceCompat;
 import androidx.core.app.TaskStackBuilder;
 
 import java.util.HashMap;
@@ -202,8 +206,11 @@ public class LoggerService extends Service {
         }
 
         if (nbEnabled > 0) {
-            final Notification notification = showNotification(NOTIFICATION_ID);
-            startForeground(NOTIFICATION_ID, notification);
+            if (!startInForeground()) {
+                SystemLogger.e(TAG, "onCreate: stop because foreground location service can't be started");
+                stopSelf();
+                return;
+            }
             updateNotificationContent();
 
             isRunning = true;
@@ -256,13 +263,42 @@ public class LoggerService extends Service {
             filterAirplane.addAction(Intent.ACTION_AIRPLANE_MODE_CHANGED);
             registerReceiver(airplaneModeChangeReceiver, filterAirplane);
         } else {
-            final Notification notification = showNotification(NOTIFICATION_ID);
-            startForeground(NOTIFICATION_ID, notification);
+            startInForeground();
             if (DEBUG) {
                 SystemLogger.d(TAG, "onCreate: stop because no logjob enabled");
             }
             stopSelf();
         }
+    }
+
+    /**
+     * Put the service in foreground with the "location" type.
+     * Since Android 14, the system refuses this type if the location permission is missing.
+     * In that case we go in foreground as a "short service", because a service launched with
+     * startForegroundService() makes the app crash if it stops without having been in foreground.
+     *
+     * @return True if the service can track the location, false if it has to be stopped
+     */
+    private boolean startInForeground() {
+        final Notification notification = showNotification(NOTIFICATION_ID);
+        int type = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                ? ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+                : 0;
+        try {
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, type);
+            return true;
+        } catch (SecurityException | IllegalStateException e) {
+            SystemLogger.e(TAG, "Can't start foreground location service: " + e.getMessage());
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            try {
+                ServiceCompat.startForeground(this, NOTIFICATION_ID, notification,
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE);
+            } catch (SecurityException | IllegalStateException e) {
+                SystemLogger.e(TAG, "Can't start short foreground service: " + e.getMessage());
+            }
+        }
+        return false;
     }
 
     /**
@@ -1005,6 +1041,13 @@ public class LoggerService extends Service {
         lastLocations.put(logjobId, loc);
         lastUpdateRealtime.put(logjobId, loc.getElapsedRealtimeNanos() / 1000000);
 
+        if (shouldSkipForWifiDedup(logjobId, loc)) {
+            if (DEBUG) { SystemLogger.d(TAG, "WiFi dedup: skipping save for logjob " + logjobId); }
+            sendBroadcast(BROADCAST_LOCATION_UPDATED, logjobId);
+            updateNotificationContent();
+            return;
+        }
+
         db.addLocation(logjobId, loc, battery);
 
         sendBroadcast(BROADCAST_LOCATION_UPDATED, logjobId);
@@ -1013,6 +1056,90 @@ public class LoggerService extends Service {
         Intent syncOneDev = new Intent(getApplicationContext(), WebTrackService.class);
         syncOneDev.putExtra(LogjobsListViewActivity.UPDATED_LOGJOB_ID, logjobId);
         startService(syncOneDev);
+    }
+
+    /**
+     * "One point per WiFi" feature.
+     * If the phone is connected to a WiFi network and the new location is within
+     * the user-configured distance threshold of the last point we recorded while
+     * connected to that same access point (BSSID), skip persisting it.
+     * The "last BSSID + last lat/lon" state is kept per-logjob in SharedPreferences,
+     * and reset whenever the BSSID changes (e.g. WiFi disconnect or roaming).
+     */
+    private boolean shouldSkipForWifiDedup(long logjobId, CorrectingLocation loc) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+        boolean enabled = prefs.getBoolean(getString(R.string.pref_key_wifi_dedup), false);
+        if (!enabled) {
+            return false;
+        }
+
+        String currentBssid = getCurrentWifiBssid();
+        String stateKey = "wifiDedupState_" + logjobId;
+        String stored = prefs.getString(stateKey, null); // format: "BSSID|lat|lon"
+
+        if (currentBssid == null) {
+            // not on wifi: clear stored state so the next reconnection records a fresh point
+            if (stored != null) {
+                prefs.edit().remove(stateKey).apply();
+            }
+            return false;
+        }
+
+        float thresholdMeters;
+        try {
+            thresholdMeters = Float.parseFloat(
+                    prefs.getString(getString(R.string.pref_key_wifi_dedup_distance), "100"));
+        } catch (NumberFormatException e) {
+            thresholdMeters = 100f;
+        }
+
+        if (stored != null) {
+            String[] parts = stored.split("\\|");
+            if (parts.length == 3 && currentBssid.equals(parts[0])) {
+                try {
+                    double lastLat = Double.parseDouble(parts[1]);
+                    double lastLon = Double.parseDouble(parts[2]);
+                    float[] result = new float[1];
+                    Location.distanceBetween(lastLat, lastLon, loc.getLatitude(), loc.getLongitude(), result);
+                    if (result[0] <= thresholdMeters) {
+                        // same AP, didn't move enough: skip
+                        return true;
+                    }
+                } catch (NumberFormatException ignored) { }
+            }
+        }
+
+        // either first point on this AP, or moved beyond threshold: record state and let it be saved
+        prefs.edit()
+                .putString(stateKey, currentBssid + "|" + loc.getLatitude() + "|" + loc.getLongitude())
+                .apply();
+        return false;
+    }
+
+    private String getCurrentWifiBssid() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return null;
+            Network active = cm.getActiveNetwork();
+            if (active == null) return null;
+            NetworkCapabilities caps = cm.getNetworkCapabilities(active);
+            if (caps == null || !caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+                return null;
+            }
+            WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+            if (wm == null) return null;
+            WifiInfo info = wm.getConnectionInfo();
+            if (info == null) return null;
+            String bssid = info.getBSSID();
+            if (bssid == null || "02:00:00:00:00:00".equals(bssid)) {
+                // Android returns this placeholder when location permission is missing
+                return null;
+            }
+            return bssid;
+        } catch (Exception e) {
+            if (DEBUG) { SystemLogger.e(TAG, "getCurrentWifiBssid failed: " + e.getMessage()); }
+            return null;
+        }
     }
 
     // worker superclass

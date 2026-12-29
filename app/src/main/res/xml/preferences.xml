@@ -140,6 +140,23 @@
             android:key="@string/pref_key_offline_mode_awareness"
             android:title="@string/settings_offline_mode_awareness_title"
             android:summary="@string/settings_offline_mode_awareness_subtitle" />
+        <CheckBoxPreference
+            android:icon="@drawable/ic_power_plug_grey_24dp"
+            android:key="@string/pref_key_wifi_dedup"
+            android:title="@string/settings_wifi_dedup_title"
+            android:summary="@string/settings_wifi_dedup_subtitle"
+            android:defaultValue="false" />
+        <EditTextPreference
+            android:icon="@drawable/ic_power_plug_grey_24dp"
+            android:key="@string/pref_key_wifi_dedup_distance"
+            android:title="@string/settings_wifi_dedup_distance_title"
+            android:dialogTitle="@string/settings_wifi_dedup_distance_title"
+            android:defaultValue="100"
+            android:summary="100 m"
+            android:singleLine="true"
+            android:selectAllOnFocus="true"
+            android:dependency="@string/pref_key_wifi_dedup"
+            android:dialogLayout="@layout/preference_edit_text_integer" />
         <EditTextPreference
             android:id="@+id/editGroupSync"
             android:defaultValue="0"

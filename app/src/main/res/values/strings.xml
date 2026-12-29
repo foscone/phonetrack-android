@@ -358,6 +358,11 @@
     <string name="pref_key_notification_importance" translatable="false">notificationImportance</string>
     <string name="pref_key_reset_stats" translatable="false">resetStats</string>
     <string name="pref_key_power_saving_awareness" translatable="false">powerSavingAware</string>
+    <string name="pref_key_wifi_dedup" translatable="false">wifiDedup</string>
+    <string name="pref_key_wifi_dedup_distance" translatable="false">wifiDedupDistance</string>
+    <string name="settings_wifi_dedup_title">One point per WiFi</string>
+    <string name="settings_wifi_dedup_subtitle">When connected to a WiFi network, only save a new point if you moved beyond the distance threshold from the last point recorded on the same access point.</string>
+    <string name="settings_wifi_dedup_distance_title">WiFi dedup distance threshold (meters)</string>
     <string name="pref_key_offline_mode_awareness" translatable="false">offlineModeAware</string>
     <string name="pref_value_providers" translatable="false">1</string>
     <string name="fallback_weblogin_text">Revert to old login method</string>
