@@ -80,7 +80,7 @@ public class WebTrackHelper {
 
     private String postMultiple(URL url, JSONObject params) throws IOException {
 
-        if (LoggerService.DEBUG) { Log.d(TAG, "[postMultiple: " + url + " : " + params + "]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[postMultiple]"); }
         String response;
 
         HttpURLConnection connection = null;
@@ -103,7 +103,7 @@ public class WebTrackHelper {
 
                 if (params != null) {
                     byte[] paramData = params.toString().getBytes();
-                    Log.d(getClass().getSimpleName(), "Params: " + params);
+                    Log.d(getClass().getSimpleName(), "Params length: " + params.toString().length());
                     connection.setFixedLengthStreamingMode(paramData.length);
                     connection.setRequestProperty("Content-Type", application_json);
                     connection.setDoOutput(true);
@@ -120,7 +120,7 @@ public class WebTrackHelper {
                         || responseCode == 307) {
                     URL base = connection.getURL();
                     String location = connection.getHeaderField("Location");
-                    if (LoggerService.DEBUG) { Log.d(TAG, "[postMultiple redirect: " + location + "]"); }
+                    if (LoggerService.DEBUG) { Log.d(TAG, "[postMultiple redirect]"); }
                     if (location == null || redirectTries == 0) {
                         throw new IOException(context.getString(R.string.e_illegal_redirect, responseCode));
                     }
@@ -169,7 +169,7 @@ public class WebTrackHelper {
                 if (LoggerService.DEBUG) { Log.d(TAG, "[connection cleanup failed (ignored)]"); }
             }
         }
-        if (LoggerService.DEBUG) { Log.d(TAG, "[postMultiple response: " + response + "]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[postMultiple response length: " + response.length() + "]"); }
         return response;
     }
 
@@ -182,7 +182,7 @@ public class WebTrackHelper {
     @SuppressWarnings("StringConcatenationInLoop")
     private String postWithParams(URL url, Map<String, String> params, @Nullable String login, @Nullable String password) throws IOException {
 
-        if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams: " + url + " : " + params + "]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams]"); }
         String response;
 
         String dataString = "";
@@ -234,7 +234,7 @@ public class WebTrackHelper {
                         || responseCode == 307) {
                     URL base = connection.getURL();
                     String location = connection.getHeaderField("Location");
-                    if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams redirect: " + location + "]"); }
+                    if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams redirect]"); }
                     if (location == null || redirectTries == 0) {
                         throw new IOException(context.getString(R.string.e_illegal_redirect, responseCode));
                     }
@@ -286,13 +286,13 @@ public class WebTrackHelper {
                 if (LoggerService.DEBUG) { Log.d(TAG, "[connection cleanup failed (ignored)]"); }
             }
         }
-        if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams response: " + response + "]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams response length: " + response.length() + "]"); }
         return response;
     }
 
     private String postJSON(URL url, JSONObject jsonParams, @Nullable String login, @Nullable String password) throws IOException {
 
-        if (LoggerService.DEBUG) { Log.d(TAG, "[postJSON: " + url + " : " + jsonParams + "]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[postJSON]"); }
         String response;
 
         byte[] jsonBytes = jsonParams.toString().getBytes(StandardCharsets.UTF_8);
@@ -335,7 +335,7 @@ public class WebTrackHelper {
                         || responseCode == 307) {
                     URL base = connection.getURL();
                     String location = connection.getHeaderField("Location");
-                    if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams redirect: " + location + "]"); }
+                    if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams redirect]"); }
                     if (location == null || redirectTries == 0) {
                         throw new IOException(context.getString(R.string.e_illegal_redirect, responseCode));
                     }
@@ -387,7 +387,7 @@ public class WebTrackHelper {
                 if (LoggerService.DEBUG) { Log.d(TAG, "[connection cleanup failed (ignored)]"); }
             }
         }
-        if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams response: " + response + "]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[postWithParams response length: " + response.length() + "]"); }
         return response;
     }
 
@@ -399,11 +399,11 @@ public class WebTrackHelper {
             ServerResponse.MapsAddPointResponse response = client.mapsAddPoint(certManager, params);
             deviceId = response.getDeviceId();
         } catch (JSONException e) {
-            if (LoggerService.DEBUG) { Log.d(TAG, "[postPositionToMaps json failed, JSONException: " + e + "]"); }
+            if (LoggerService.DEBUG) { Log.d(TAG, "[postPositionToMaps json failed, JSONException]"); }
         } catch (TokenMismatchException e) {
-            if (LoggerService.DEBUG) { Log.d(TAG, "[postPositionToMaps json failed, TokenMismatchException: " + e + "]"); }
+            if (LoggerService.DEBUG) { Log.d(TAG, "[postPositionToMaps json failed, TokenMismatchException]"); }
         } catch (Exception e) {
-            if (LoggerService.DEBUG) { Log.d(TAG, "[postPositionToMaps json failed, Exception: " + e + "]"); }
+            if (LoggerService.DEBUG) { Log.d(TAG, "[postPositionToMaps json failed, Exception: " + e.getClass().getSimpleName() + "]"); }
         }
         if (deviceId == 0) {
             throw new IOException(context.getString(R.string.e_server_response));
@@ -423,7 +423,7 @@ public class WebTrackHelper {
             JSONObject json = new JSONObject(response);
             done = json.getInt("done");
         } catch (JSONException e) {
-            if (LoggerService.DEBUG) { Log.d(TAG, "[postPositionToPhoneTrack json failed: " + e + "]"); }
+            if (LoggerService.DEBUG) { Log.d(TAG, "[postPositionToPhoneTrack json failed: " + e.getClass().getSimpleName() + "]"); }
         }
         if (done != 1) {
             throw new IOException(context.getString(R.string.e_server_response));
@@ -441,7 +441,7 @@ public class WebTrackHelper {
             JSONObject json = new JSONObject(response);
             done = json.getInt("done");
         } catch (JSONException e) {
-            if (LoggerService.DEBUG) { Log.d(TAG, "[postMultiplePositionsToPhoneTrack json failed: " + e + "]"); }
+            if (LoggerService.DEBUG) { Log.d(TAG, "[postMultiplePositionsToPhoneTrack json failed: " + e.getClass().getSimpleName() + "]"); }
         }
         if (done != 1) {
             throw new IOException(context.getString(R.string.e_server_response));
@@ -470,7 +470,7 @@ public class WebTrackHelper {
         StringBuilder result = new StringBuilder();
         //HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         HttpURLConnection conn = SupportUtil.getHttpURLConnection(certManager, url.toString());
-        if (LoggerService.DEBUG) { Log.d(TAG, "[getWithParams: " + url+"]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[getWithParams]"); }
         conn.setInstanceFollowRedirects(false);
         conn.setConnectTimeout(SOCKET_TIMEOUT);
         conn.setReadTimeout(SOCKET_TIMEOUT);
@@ -487,14 +487,14 @@ public class WebTrackHelper {
             result.append(line);
         }
         rd.close();
-        if (LoggerService.DEBUG) { Log.d(TAG, "[GET request response: " + result + "]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[GET request response length: " + result.length() + "]"); }
     }
 
     public void sendPOSTPositionToCustom(String urlStr, Map<String, String> params,
                                          @Nullable String login, @Nullable String password,
                                          boolean sendJsonPayload
     ) throws IOException, JSONException {
-        if (LoggerService.DEBUG) { Log.d(TAG, "[SENDPOS  "+params+"]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[SENDPOS]"); }
         if (sendJsonPayload) {
             // build JSON object
             JSONObject jsonParams = new JSONObject();
@@ -552,7 +552,7 @@ public class WebTrackHelper {
                     postWithParams(new URL(baseUrl), paramsToSend, login, password);
                 } else {
                     if (LoggerService.DEBUG) {
-                        Log.d(TAG, "[POST URL ERROR " + urlWithValues + "]");
+                        Log.d(TAG, "[POST URL ERROR]");
                     }
                     throw new IOException(context.getString(R.string.malformed_post_url));
                 }

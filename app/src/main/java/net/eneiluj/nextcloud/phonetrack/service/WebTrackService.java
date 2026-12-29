@@ -257,13 +257,13 @@ public class WebTrackService extends IntentService {
             } catch (IOException e) {
                 // handle web errors
                 if (LoggerService.DEBUG) {
-                    Log.d(TAG, "[websync io exception: " + e + "]");
+                    Log.d(TAG, "[websync io exception: " + e.getClass().getSimpleName() + "]");
                 }
                 anyError = true;
                 handleError(e, ljId);
             } catch (JSONException e2) {
                 if (LoggerService.DEBUG) {
-                    Log.d(TAG, "[websync JSON exception: " + e2 + "]");
+                    Log.d(TAG, "[websync JSON exception]");
                 }
                 anyError = true;
                 handleError(e2, ljId);
@@ -310,7 +310,7 @@ public class WebTrackService extends IntentService {
         } else {
             message = e.getMessage();
         }
-        if (LoggerService.DEBUG) { Log.d(TAG, "[websync retry: " + message + "]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[websync retry]"); }
 
         db.setLastSyncError(ljId, System.currentTimeMillis()/1000, message);
         //db.setError(message);
@@ -326,7 +326,7 @@ public class WebTrackService extends IntentService {
      * @return Map of parameters
      */
     private Map<String, String> dbLocationToMap(DBLogjobLocation loc) {
-        if (LoggerService.DEBUG) { Log.d(TAG, "[DBLOC to map "+loc+"]"); }
+        if (LoggerService.DEBUG) { Log.d(TAG, "[DBLOC to map]"); }
 
         Map<String, String> params = new HashMap<>();
         params.put(WebTrackHelper.PARAM_TIME, String.valueOf(loc.getTimestamp()));

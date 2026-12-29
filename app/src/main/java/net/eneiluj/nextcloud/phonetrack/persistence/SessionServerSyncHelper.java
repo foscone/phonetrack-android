@@ -398,7 +398,7 @@ public class SessionServerSyncHelper {
                                 Log.v(TAG, "session " + localSession.getName() + " found locally -> does not need update");
                             }
                         } else {
-                            Log.e(TAG, "session with token " + remoteSession.getToken() + " NOT found locally");
+                            Log.e(TAG, "remote session NOT found locally");
                         }
                     } else {
                         Log.v(TAG, "create session");
@@ -437,11 +437,11 @@ public class SessionServerSyncHelper {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
-                Log.e(TAG, "Exception", e);
+                Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
             } catch (JSONException e) {
-                Log.e(TAG, "Exception", e);
+                Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 exceptions.add(e);
                 status = LoginStatus.JSON_FAILED;
             } catch (TokenMismatchException e) {
@@ -471,7 +471,7 @@ public class SessionServerSyncHelper {
                     intent.putExtra(LoggerService.BROADCAST_ERROR_MESSAGE, errorString);
                 }
                 else {
-                    Log.e(TAG, "Error while retrieving sessions: "+errorString);
+                    Log.e(TAG, "Error while retrieving sessions");
                 }
                 appContext.sendBroadcast(intent);
                 if (status == LoginStatus.SSO_TOKEN_MISMATCH) {
@@ -571,11 +571,11 @@ public class SessionServerSyncHelper {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
-                Log.e(TAG, "Exception", e);
+                Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
             } catch (JSONException e) {
-                Log.e(TAG, "Exception", e);
+                Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 exceptions.add(e);
                 status = LoginStatus.JSON_FAILED;
             } catch (TokenMismatchException e) {
@@ -700,7 +700,7 @@ public class SessionServerSyncHelper {
                 ServerResponse.ShareDeviceResponse response = client.shareDevice(customCertManager, token, deviceName);
                 sharetoken = response.getPublicToken();
                 if (LoggerService.DEBUG) {
-                    Log.i(TAG, "HERE IS THE TOKEN "+sharetoken);
+                    Log.i(TAG, "Got the share token");
                 }
                 if (prefs.getBoolean(SettingsActivity.SETTINGS_USE_SSO, false)) {
                     String settingsSsoUrl = prefs.getString(SettingsActivity.SETTINGS_SSO_URL, SettingsActivity.DEFAULT_SETTINGS);
@@ -717,13 +717,13 @@ public class SessionServerSyncHelper {
                 }
             } catch (IOException e) {
                 if (LoggerService.DEBUG) {
-                    Log.e(TAG, "Exception", e);
+                    Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 }
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
             } catch (JSONException e) {
                 if (LoggerService.DEBUG) {
-                    Log.e(TAG, "Exception", e);
+                    Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 }
                 exceptions.add(e);
                 status = LoginStatus.JSON_FAILED;
@@ -801,13 +801,13 @@ public class SessionServerSyncHelper {
                 }
             } catch (IOException e) {
                 if (LoggerService.DEBUG) {
-                    Log.e(TAG, "Exception", e);
+                    Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 }
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
             } catch (JSONException e) {
                 if (LoggerService.DEBUG) {
-                    Log.e(TAG, "Exception", e);
+                    Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 }
                 exceptions.add(e);
                 status = LoginStatus.JSON_FAILED;
@@ -882,13 +882,13 @@ public class SessionServerSyncHelper {
                 }
             } catch (IOException e) {
                 if (LoggerService.DEBUG) {
-                    Log.e(TAG, "Exception", e);
+                    Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 }
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
             } catch (JSONException e) {
                 if (LoggerService.DEBUG) {
-                    Log.e(TAG, "Exception", e);
+                    Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 }
                 exceptions.add(e);
                 status = LoginStatus.JSON_FAILED;
@@ -972,11 +972,11 @@ public class SessionServerSyncHelper {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
-                Log.e(TAG, "Exception", e);
+                Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
             } catch (JSONException e) {
-                Log.e(TAG, "Exception", e);
+                Log.e(TAG, "Exception: " + e.getClass().getSimpleName());
                 exceptions.add(e);
                 status = LoginStatus.JSON_FAILED;
             } catch (TokenMismatchException e) {

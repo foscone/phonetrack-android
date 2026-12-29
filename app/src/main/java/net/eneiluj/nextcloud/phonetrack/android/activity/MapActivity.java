@@ -293,7 +293,7 @@ public class MapActivity extends AppCompatActivity {
             );
         }
 
-        Log.i(TAG, "CREATE map : session : "+session);
+        Log.i(TAG, "CREATE map");
 
         //inflate and create the map (already done upper ;-) )
         //setContentView(R.layout.activity_map);

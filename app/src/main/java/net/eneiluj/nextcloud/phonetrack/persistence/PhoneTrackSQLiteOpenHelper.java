@@ -439,7 +439,7 @@ public class PhoneTrackSQLiteOpenHelper extends SQLiteOpenHelper {
     private List<DBLogjob> getLogjobsCustom(@NonNull String selection, @NonNull String[] selectionArgs, @Nullable String orderBy) {
         SQLiteDatabase db = getReadableDatabase();
         if (selectionArgs.length > 2) {
-            Log.v("Logjob", selection + "   ----   " + selectionArgs[0] + " " + selectionArgs[1] + " " + selectionArgs[2]);
+            Log.v("Logjob", selection);
         }
         Cursor cursor = db.query(table_logjobs, columnsLogjobs, selection, selectionArgs, null, null, orderBy);
         List<DBLogjob> logjobs = new ArrayList<>();
@@ -503,7 +503,7 @@ public class PhoneTrackSQLiteOpenHelper extends SQLiteOpenHelper {
     private List<DBSession> getSessionsCustom(@NonNull String selection, @NonNull String[] selectionArgs, @Nullable String orderBy) {
         SQLiteDatabase db = getReadableDatabase();
         if (selectionArgs.length > 2) {
-            Log.v("Session", selection + "   ----   " + selectionArgs[0] + " " + selectionArgs[1] + " " + selectionArgs[2]);
+            Log.v("Session", selection);
         }
         Cursor cursor = db.query(table_sessions, columnsSessions, selection, selectionArgs, null, null, orderBy);
         List<DBSession> sessions = new ArrayList<>();
@@ -537,13 +537,13 @@ public class PhoneTrackSQLiteOpenHelper extends SQLiteOpenHelper {
         List<DBSession> sessions = getSessionsCustom("", new String[]{}, default_order);
         Log.v(getClass().getSimpleName(), "Full Database (" + sessions.size() + " sessions):");
         for (DBSession session : sessions) {
-            Log.v(getClass().getSimpleName(), "     " + session);
+            Log.v(getClass().getSimpleName(), "     #" + session.getId());
         }
 
         List<DBLogjob> logjobs = getLogjobsCustom("", new String[]{}, default_order);
         Log.v(getClass().getSimpleName(), "Full Database (" + logjobs.size() + " logjobs):");
         for (DBLogjob logjob : logjobs) {
-            Log.v(getClass().getSimpleName(), "     " + logjob);
+            Log.v(getClass().getSimpleName(), "     #" + logjob.getId());
         }
     }
 
@@ -757,7 +757,7 @@ public class PhoneTrackSQLiteOpenHelper extends SQLiteOpenHelper {
         whereArgs = new String[]{String.valueOf(id)};
 
         int i = db.update(table_sessions, values, whereClause, whereArgs);
-        Log.d(getClass().getSimpleName(), "updateSession: " + remoteSession + " => " + i + " rows updated");
+        Log.d(getClass().getSimpleName(), "updateSession: #" + id + " => " + i + " rows updated");
         return i;
     }
 
@@ -890,7 +890,7 @@ public class PhoneTrackSQLiteOpenHelper extends SQLiteOpenHelper {
     private List<DBLogjobLocation> getLocationsCustom(@NonNull String selection, @NonNull String[] selectionArgs, @Nullable String orderBy) {
         SQLiteDatabase db = getReadableDatabase();
         if (selectionArgs.length > 2) {
-            Log.v("Location", selection + "   ----   " + selectionArgs[0] + " " + selectionArgs[1] + " " + selectionArgs[2]);
+            Log.v("Location", selection);
         }
         Cursor cursor = db.query(table_locations, columnsLocations, selection, selectionArgs, null, null, orderBy);
         List<DBLogjobLocation> locations = new ArrayList<>();

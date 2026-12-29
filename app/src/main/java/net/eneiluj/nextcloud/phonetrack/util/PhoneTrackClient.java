@@ -244,10 +244,10 @@ public class PhoneTrackClient {
             while ((line = rd.readLine()) != null) {
                 result.append(line);
             }
-            Log.d(getClass().getSimpleName(), "RESSSS " + result.toString());
+            Log.d(getClass().getSimpleName(), "SSO result length: " + result.length());
             inputStream.close();
         } catch (TokenMismatchException e) {
-            Log.d(getClass().getSimpleName(), "Mismatcho SSO server request error "+e.toString());
+            Log.d(getClass().getSimpleName(), "Mismatcho SSO server request error "+e.getClass().getSimpleName());
             /*try {
                 SingleAccountHelper.reauthenticateCurrentAccount(:smile:);
             } catch (NextcloudFilesAppAccountNotFoundException | NoCurrentAccountSelectedException | NextcloudFilesAppNotSupportedException ee) {
@@ -262,7 +262,7 @@ public class PhoneTrackClient {
 
         } catch (Exception e) {
             // TODO handle errors
-            Log.d(getClass().getSimpleName(), "SSO server request error "+e.toString());
+            Log.d(getClass().getSimpleName(), "SSO server request error "+e.getClass().getSimpleName());
         }
 
         return new ResponseData(result.toString(), "", 0);
@@ -299,12 +299,12 @@ public class PhoneTrackClient {
             con.setRequestProperty("OCS-APIRequest", "true");
         }
         con.setConnectTimeout(10 * 1000); // 10 seconds
-        Log.d(getClass().getSimpleName(), method + " " + targetURL);
+        Log.d(getClass().getSimpleName(), method + " request");
         // send request data (optional)
         byte[] paramData = null;
         if (params != null) {
             paramData = params.toString().getBytes();
-            Log.d(getClass().getSimpleName(), "Params: " + params);
+            Log.d(getClass().getSimpleName(), "Params length: " + paramData.length);
             con.setFixedLengthStreamingMode(paramData.length);
             con.setRequestProperty("Content-Type", application_json);
             con.setDoOutput(true);
@@ -367,12 +367,12 @@ public class PhoneTrackClient {
 
             inputStream.close();
         } catch (TokenMismatchException e) {
-            Log.d(getClass().getSimpleName(), "Mismatcho SSO server request error "+e.toString());
+            Log.d(getClass().getSimpleName(), "Mismatcho SSO server request error "+e.getClass().getSimpleName());
             throw e;
 
         } catch (Exception e) {
             // TODO handle errors
-            Log.d(getClass().getSimpleName(), "SSO server request error "+e.toString());
+            Log.d(getClass().getSimpleName(), "SSO server request error "+e.getClass().getSimpleName());
         }
 
         return new ResponseData(strBase64, "", 0);
@@ -402,12 +402,12 @@ public class PhoneTrackClient {
             con.setRequestProperty("OCS-APIRequest", "true");
         }
         con.setConnectTimeout(10 * 1000); // 10 seconds
-        Log.d(getClass().getSimpleName(), method + " " + targetURL);
+        Log.d(getClass().getSimpleName(), method + " request");
         // send request data (optional)
         byte[] paramData = null;
         if (params != null) {
             paramData = params.toString().getBytes();
-            Log.d(getClass().getSimpleName(), "Params: " + params);
+            Log.d(getClass().getSimpleName(), "Params length: " + paramData.length);
             con.setFixedLengthStreamingMode(paramData.length);
             con.setRequestProperty("Content-Type", application_json);
             con.setDoOutput(true);

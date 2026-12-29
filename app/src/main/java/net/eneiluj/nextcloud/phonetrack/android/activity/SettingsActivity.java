@@ -558,7 +558,6 @@ public class SettingsActivity extends AppCompatActivity {
         protected Boolean doInBackground(String... params) {
             //CustomCertManager ccm = SessionServerSyncHelper.getInstance(PhoneTrackSQLiteOpenHelper.getInstance(getApplicationContext())).getCustomCertManager();
             //return PhoneTrackClientUtil.isValidURL(ccm, params[0]);
-            Log.v("PLOP", "URL is "+params[0]);
             return (params[0] != null && !params[0].equals("") && isValidUrl(params[0]));
         }
 

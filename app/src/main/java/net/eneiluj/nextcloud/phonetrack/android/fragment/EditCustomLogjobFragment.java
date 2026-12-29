@@ -36,7 +36,7 @@ public class EditCustomLogjobFragment extends EditLogjobFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Log.i(TAG, "CUSTOM on create : "+logjob);
+        Log.i(TAG, "CUSTOM on create");
     }
 
     @Override
@@ -110,7 +110,6 @@ public class EditCustomLogjobFragment extends EditLogjobFragment {
         Log.d(getClass().getSimpleName(), "CUSTOM saveData()");
         String newTitle = getTitle();
         String newURL = getURL();
-        Log.v(getClass().getSimpleName(), "NEW URL "+newURL);
         boolean newPost = getPost();
         boolean newJson = getJson();
         boolean newUseSignificantMotion = getUseSignificantMotion();

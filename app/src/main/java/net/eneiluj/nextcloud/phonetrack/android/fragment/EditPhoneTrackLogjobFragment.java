@@ -63,7 +63,7 @@ public class EditPhoneTrackLogjobFragment extends EditLogjobFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Log.i(TAG, "PHONEFRAG on create : "+logjob);
+        Log.i(TAG, "PHONEFRAG on create");
 
 
     }

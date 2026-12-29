@@ -49,6 +49,7 @@ Based on upstream `master` at commit [`8845e7c8`](https://gitlab.com/eneiluj/pho
 * Unencrypted HTTP is disabled: **servers must be reachable over HTTPS**, including custom log job destinations
 * App data is excluded from Android backups, because it contains locations and credentials
 * Only the system can deliver SMS commands to the app, other apps can't forge them
+* Session tokens, request contents, SMS contents and phone numbers are no longer written to the Android log
 
 ## Features
 * Create multiple log jobs to run in the background to log positions to different places

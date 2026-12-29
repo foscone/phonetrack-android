@@ -172,7 +172,7 @@ public abstract class EditLogjobFragment extends Fragment {
             //originalLogjob = (DBLogjob) savedInstanceState.getSerializable(SAVEDKEY_ORIGINAL_LOGJOB);
         }
         setHasOptionsMenu(true);
-        Log.i(TAG,"SUPERCLASS on create : " + logjob);
+        Log.i(TAG,"SUPERCLASS on create");
 
         ///////////////
         //addPreferencesFromResource(R.xml.activity_edit);

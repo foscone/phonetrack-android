@@ -63,15 +63,12 @@ public class SmsListener extends BroadcastReceiver {
                 }
 
                 String word0 = msgContent.split("\\s+")[0].trim().toLowerCase();
-                Log.d(TAG, "Received message: '" + msgContent + "'");
-                Log.d(TAG, "current keyword: '" + keyword + "'");
-                Log.d(TAG, "Received from: " + msg_from);
                 if (word0.equals(keyword.trim().toLowerCase())) {
-                    Log.d(TAG, "We received the keyword: "+keyword);
+                    Log.d(TAG, "We received the keyword");
                     keywordReceived(msgContent, msg_from, context);
                 }
             } catch (Exception e) {
-                Log.d(TAG, "SMS Exception caught: " + e.getMessage());
+                Log.d(TAG, "SMS Exception caught: " + e.getClass().getSimpleName());
             }
         }
     }
@@ -103,7 +100,6 @@ public class SmsListener extends BroadcastReceiver {
                     }
                     logjobName = logjobName.trim();
                 }
-                Log.v(TAG, "LOLO '"+logjobName+"'");
                 startOrStopLogjobs(context, true, from, logjobName);
             }
             else if (word1.equals("stoplogjobs")) {
@@ -140,7 +136,7 @@ public class SmsListener extends BroadcastReceiver {
                 context.startService(serviceIntent);
             }
             else {
-                Log.d(TAG, "Sms location service already running for "+from);
+                Log.d(TAG, "Sms location service already running for this number");
             }
         }
     }
@@ -205,7 +201,7 @@ public class SmsListener extends BroadcastReceiver {
             ) {
                 String smsContent = context.getString(R.string.sms_alarm_started, duration);
                 smsManager.sendTextMessage(from, null, smsContent, null, null);
-                Log.d(TAG, "Send SMS: "+smsContent);
+                Log.d(TAG, "Send SMS");
             }
         }
     }
@@ -295,7 +291,7 @@ public class SmsListener extends BroadcastReceiver {
                 String smsContent;
                 smsContent = context.getString(R.string.sms_logjob_created, minTime, sessionName);
                 smsManager.sendTextMessage(from, null, smsContent, null, null);
-                Log.d(TAG, "Send SMS: "+smsContent);
+                Log.d(TAG, "Send SMS");
             }
         }
         else {
@@ -307,7 +303,7 @@ public class SmsListener extends BroadcastReceiver {
                 String smsContent;
                 smsContent = context.getString(R.string.sms_logjob_creation_impossible);
                 smsManager.sendTextMessage(from, null, smsContent, null, null);
-                Log.d(TAG, "Send SMS: "+smsContent);
+                Log.d(TAG, "Send SMS");
             }
         }
     }
