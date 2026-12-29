@@ -82,10 +82,12 @@ If you want to log to Nextcloud PhoneTrack :
 
 ## Install
 
-There are no prebuilt packages of this fork, [build it](#build) from source.
+Download the APK of this fork from the [latest release](https://github.com/foscone/phonetrack-android/releases/latest).
+A new release is published automatically every time the app changes.
+
+It has the same application ID as the original app but a different signature, so uninstall the original app first. This deletes its local data.
 
 The links below provide the **original app**, without the changes of this fork.
-The original app has the same application ID but a different signature, so uninstall it before installing the `normal` variant of this fork. This deletes its local data. The `dev` variant can be installed alongside it.
 
 * APK Direct download : [builds in Gitlab CI artifacts](https://gitlab.com/eneiluj/phonetrack-android/pipelines)
 * [![PhoneTrack App on fdroid.org](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/57bb389a0c40f5cb81dc1ae21a314adb/fd.png)](https://f-droid.org/packages/net.eneiluj.nextcloud.phonetrack/)
